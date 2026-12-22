@@ -399,7 +399,7 @@ const apiOn = () => !!gsApi;
 let pending = 0, chain = Promise.resolve();
 async function apiCall(body){
   const list = !body;
-  const send = async k => { const r = await fetch(gsApi, {method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(list ? {action:'list', key:k} : {...body, key:k})});
+  const send = async k => { let r; try { r = await fetch(gsApi, {method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(list ? {action:'list', key:k} : {...body, key:k})}); } catch(e){ throw new Error('the Apps Script could not open the Google Sheet. In Apps Script, run the function "authorize" once and allow access, then deploy a new version (Deploy → Manage deployments → Edit → New version)'); }
     try { return await r.json(); } catch(e){ throw new Error('the Apps Script did not answer (check that it is deployed with access "Anyone")'); } };
   let j = await send(list ? (gsKey || gsView) : gsKey);
   if (list && !j.ok && gsKey && gsView && gsKey !== gsView) j = await send(gsView); /* edit key wrong: still show the data */
