@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPEX 2027 plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4f6,#0c1712);--card:light-dark(#fff,#13211a);--ink:light-dark(#10231a,#f1ecee);--mute:light-dark(#5e6661,#a8a2a5);
+--line:light-dark(#efdfe5,#26352d);--band:light-dark(#0f3d2b,#0a2a1d);--acc:light-dark(#f6c3d2,#f2b6c8);--mist:light-dark(#fcecf2,#2a1f24);--green:light-dark(#17573d,#58b98a);--dk:#0f3d2b;
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);
+--ok:light-dark(#0f8a3c,#2fbf68);--warn:light-dark(#d98e04,#e0a42a);--pend:light-dark(#9aa5a0,#5f6d67);--info:light-dark(#257de0,#338ced);--bad:light-dark(#d33b3b,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+.scroll{overflow-x:auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:16px}
+.brand{font:600 15px "Space Grotesk",sans-serif;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.16)}
+nav a:hover{background:rgba(255,255,255,.1)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:26px 0 30px;align-items:end}
+.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:600}
+.hero p{margin:0;opacity:.85;max-width:60ch}
+.big{background:var(--acc);color:var(--dk);border-radius:18px;padding:20px 22px}
+.big .lbl{font-size:14px;font-weight:600}
+.big .num{font-size:clamp(38px,5.4vw,60px);line-height:1;font-weight:600;margin:6px 0}
+.big .sub{font-size:13.5px;margin-top:8px}
+.bpf{background:repeating-linear-gradient(135deg,var(--dk) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--dk)}
+.bnet{background:var(--dk)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big .t{font-size:15px;font-weight:600}
+.big .m{font-size:13.5px;opacity:.85}
+.big>.n{font-size:clamp(44px,5.6vw,64px);font-weight:600;line-height:1;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.sbar{display:flex;gap:3px;height:22px;border-radius:6px;overflow:hidden}
+.sbar i{display:block;height:100%;transition:flex-basis .4s}
+.key{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
+.big .yr{margin-top:6px}
+.parts{display:grid;gap:6px;margin-top:14px;font-size:15px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 3.4em 8em;gap:10px;align-items:baseline}
+.pn{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big .pr b{font:600 21px/1.15 "Space Grotesk",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.pr .m{text-align:right;white-space:nowrap}
+.pr.sub .pn{font-weight:400;padding-left:22px;font-size:.93em}
+.big .pr.sub b{font-size:17px;font-weight:500}
+.pr.sub .key{width:11px;height:11px}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--dk);font-weight:600}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn.danger{color:var(--bad)}
+main{padding:22px 0 50px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.filters select,.filters input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px}
+.filters input{flex:1 1 220px}
+.filters .count{color:var(--mute);font-size:14px;margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .lbl{color:var(--mute);font-size:14px}
+.kpi .num{font-size:30px;font-weight:600;line-height:1.15;margin-top:4px}
+.kpi .sub{font-size:13px;color:var(--mute)}
+.meter{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden;display:flex;gap:2px}
+.meter i{display:block;height:100%}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:18px;margin:0 0 2px;font-weight:600;line-height:1.3}
+.card .note{color:var(--mute);font-size:13px;margin:0 0 14px}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:14px;cursor:default}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:18px;background:var(--mist);border-radius:4px;overflow:hidden}
+.bar .fl{height:100%;border-radius:0 4px 4px 0;min-width:2px;transition:width .4s}
+.bar .vl{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.bar .vl small{color:var(--mute);font-weight:400;margin-left:4px}
+.bar.click{cursor:pointer}
+.pf{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--c)}
+.tip{white-space:pre-line}
+.topsum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:-4px 0 14px;color:var(--mute);font-size:14px}.topsum .num{font-size:26px;font-weight:600;color:var(--ink)}.bar.click:hover .nm{text-decoration:underline}
+.stack{display:flex;gap:2px;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{font-weight:600}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;white-space:nowrap;cursor:pointer;user-select:none}
+th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--mist)}
+tfoot td{font-weight:600;border-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:99px;background:var(--mist);white-space:nowrap}
+.pri{font-weight:600}
+td .sm{display:block;color:var(--mute);font-size:12.5px}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.ghbar{margin-top:8px;font-size:13px;background:var(--acc);color:var(--dk);border-radius:10px;padding:6px 10px;display:inline-block}.ghbar .lnk{background:none;border:0;color:var(--dk);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 4px}
+.slide .ghbar{margin-top:4px;padding:3px 8px}
+#dGh .form label{font-size:13px}#dGh .hint a{color:var(--green)}
+body.slide.gs #mode{display:block;margin-top:6px!important;font-size:12.5px}
+#mode a,#mode .lnk{color:var(--acc);font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+dialog::backdrop{background:rgba(5,20,13,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:20px}
+.db{padding:18px 22px;max-height:70vh;overflow:auto}
+.df{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line)}
+.df .sp{margin-right:auto}
+.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--mute)}
+.form input,.form select,.form textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;color:var(--ink)}
+.form textarea{min-height:90px;resize:vertical}
+.f6{grid-column:span 6}.f3{grid-column:span 3}.f2{grid-column:span 2}.f1{grid-column:span 1}
+.form .hint{grid-column:span 6;font-size:13px;color:var(--mute);margin:-4px 0 0}
+.form .hint.bad{color:var(--bad)}
+.form .req{color:var(--bad)}
+.x{border:0;background:transparent;font-size:26px;line-height:1;width:44px;height:44px;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:flex;gap:14px;align-items:center;font-size:15px;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.toast button{background:transparent;border:0;color:var(--acc);font-weight:600;min-height:36px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:8px;max-width:280px;z-index:30;line-height:1.4}
+.status{font-size:13px;color:rgba(255,255,255,.75)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.detail dt{font-size:13px;color:var(--mute);margin-top:12px}.detail dd{margin:2px 0 0;white-space:pre-line}
+.detail .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 14px}
+footer{color:var(--mute);font-size:13px;padding:0 0 30px}
+[hidden]{display:none!important}
+
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;font-size:14px}
+.rows .v{font:600 16px "Space Grotesk",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.rows .c{color:var(--mute);font-size:12.5px;text-align:right;white-space:nowrap}
+.rows .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .sw{width:14px;height:14px;border-radius:3px}
+.lt{opacity:.38}
+.topc{background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px 8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.th .t{font:600 15px "Space Grotesk",sans-serif}.th .m{font-size:12.5px;color:var(--mute)}
+#topSvg{display:block;width:100%;height:300px;overflow:visible;font-family:Inter,system-ui,sans-serif}
+#topSvg text{fill:var(--ink)}#topSvg .in{fill:#10231a;font-weight:600}#topSvg .mu{fill:var(--mute)}
+#topSvg rect.sg{stroke:var(--ink);stroke-width:.8}
+#topSvg .br{fill:none;stroke:var(--ink);stroke-width:1.2}
+#topSvg .dan{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-dasharray:6 4}
+.slide .topc{margin-top:-40px;align-self:start;padding:10px 16px 4px}
+.slide #topSvg{height:236px}
+.slide .kpis{display:none!important}
+.navbtn{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:500;margin-left:6px}
+.navbtn:hover{background:rgba(255,255,255,.1)}
+@media(max-width:1023px){.navbtn{display:none}}
+/* ---- 16:9 slide mode (PC) ---- */
+body.slide{overflow:hidden;background:#07170f}
+.slide #stage{position:fixed;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.slide .wrap{max-width:none;padding:0 24px}
+.slide .top{padding-top:8px;justify-content:flex-start;gap:28px}
+.slide .brand{font-size:13px}
+.slide nav a,.slide .navbtn{min-height:34px;padding:6px 14px;font-size:14px}
+.slide .hero{grid-template-columns:minmax(0,1fr) 860px;gap:28px;padding:4px 0 14px;align-items:center}
+.slide .hero h1{font-size:30px;line-height:1.12;margin:0 0 6px}
+.slide .hero p{font-size:14.5px;max-width:none}
+.slide .hbtns{margin-top:10px!important}
+.slide .hbtns .btn{min-height:36px;padding:6px 14px;font-size:14px}
+.slide #mode{display:none}
+.slide .slide main{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 24px 14px}
+.slide .filters{margin-bottom:10px;gap:8px;flex-wrap:nowrap}
+.slide .filters select,.slide .filters input,.slide .filters .btn{min-height:36px;padding:5px 10px;font-size:14px}
+.slide .filters select{max-width:220px}
+.slide #v-dashboard{flex:1;min-height:0;display:flex;flex-direction:column}
+.slide .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.slide .kpi{padding:7px 14px;line-height:1.35}
+.slide .kpi .lbl{font-size:12.5px}.slide .kpi .num{font-size:24px;margin-top:0}.slide .kpi .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide .kpi .meter{height:5px;margin-top:5px}
+.slide #dgrid{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"appr tba lvl aplist" "tbatop cat roi aplist";gap:12px}
+.slide #dgrid>.card{padding:11px 14px;overflow:hidden;min-height:0}
+.slide #cAppr{grid-area:appr}.slide #cTba{grid-area:tba}.slide #cLvl{grid-area:lvl}.slide #cApList{grid-area:aplist}.slide #cTbaTop{grid-area:tbatop}.slide #cCat{grid-area:cat}.slide #cRoi{grid-area:roi}.slide #dgrid #cDept,.slide #dgrid #cPf{display:none}
+.slide .card h2{font-size:15.5px}
+.slide .card .note{font-size:12px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide .bars{gap:4px}
+.slide .bar{line-height:1.3;font-size:12.5px;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.6em;gap:8px}
+.slide .bar .tr{height:12px}
+.slide #cApList .bars{gap:10px}.slide #cApList .bar .tr{height:16px}.slide #cApList .bar{font-size:13px;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.6em}
+.slide .topsum{margin:0 0 8px;flex-wrap:nowrap;white-space:nowrap}.slide .topsum .num{font-size:21px}
+.slide .stack{height:20px;margin:2px 0 8px}
+.slide .rows{font-size:13px;gap:4px 10px}.slide .rows .v{font-size:15px}
+.slide .legend{font-size:12px;gap:4px 12px;line-height:1.4}
+.slide footer{display:none}
+.slide #cTbaTop .note{display:none}.slide #cTbaTop .bars{gap:2px}.slide #cTbaTop .topsum{margin-bottom:3px}
+#dgrid .card{display:flex;flex-direction:column}
+@media(max-width:900px){.c6,.c4,.c8{grid-column:span 12}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.f3,.f2,.f1{grid-column:span 6}.form .f1.h{grid-column:span 3}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5.6em}
+table{font-size:13px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px}.stk td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stk td:empty{display:none}.stk td.r{text-align:start}.stk tfoot{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">Plant CAPEX register · 2027</div>
+   <nav aria-label="Views">
+    <a href="#dashboard" id="nav-dashboard">Dashboard</a>
+    <a href="#projects" id="nav-projects">Projects</a>
+    <button type="button" id="ghBtn" class="navbtn" title="Connect GitHub to save edits for everyone">GitHub</button>
+    <button type="button" id="slideBtn" class="navbtn" title="Fit the dashboard to one 16:9 PowerPoint-size screen"></button>
+   </nav>
+  </div>
+  <div class="hero">
+   <div>
+    <h1 id="headline">2027 CAPEX plan</h1>
+    <p id="subline">Loading projects…</p>
+    <div class="hbtns" style="margin-top:16px">
+     <button class="btn pri" id="addBtn" type="button">+ Key in new project</button>
+     <button class="btn ghost" id="expBtn" type="button">Export Excel</button>
+     <button class="btn ghost" id="impBtn" type="button">Import Excel</button>
+     <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <div class="status" id="mode" style="margin-top:10px"></div>
+    <div class="ghbar" id="ghBar" hidden><span id="ghBarT"></span> <button type="button" class="lnk" id="ghSaveNow">Save to GitHub</button> <button type="button" class="lnk" id="ghDiscard">Discard my changes</button></div>
+   </div>
+   <div class="topc">
+    <div class="th"><span class="t">2027 CAPEX overview (M THB) <span id="bigScope"></span></span><span class="m">Bar heights to scale</span></div>
+    <svg id="topSvg" role="img" aria-label="Stacked columns: total proposed, approved and to be approved CAPEX"></svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="filters" role="search">
+  <input id="q" type="search" placeholder="Search project, objective, remark…" aria-label="Search">
+  <select id="fCat" aria-label="Category"></select>
+  <select id="fDept" aria-label="Department"></select>
+  <select id="fStatus" aria-label="Approval status"></select>
+  <select id="fAppr" aria-label="Approver"></select>
+  <button class="btn" id="clr" type="button">Clear</button>
+  <span class="count" id="count"></span>
+ </div>
+
+ <section id="v-dashboard">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid" id="dgrid">
+   <div class="card c4" id="cAppr"><h2>Approved</h2><p class="note">What is already approved, by status and year, M THB</p><div class="topsum" id="aSum"></div><div id="chAppr"></div></div>
+   <div class="card c4" id="cTba"><h2>To be approved</h2><p class="note">Still waiting for approval, by group, M THB</p><div class="topsum" id="tSum"></div><div id="chTba"></div></div>
+   <div class="card c4" id="cLvl"><h2>Who signs off what's left</h2><p class="note">To-be-approved value by approver, M THB</p><div class="topsum" id="lSum"></div><div id="chLvl"></div></div>
+   <div class="card c6" id="cApList"><h2>Approved projects</h2><p class="note">Total per project, M THB. Striped = 2026 pull-forward, solid = 2027. Click to open.</p><div class="topsum" id="apSum"></div><div class="bars" id="chApList"></div></div>
+   <div class="card c6" id="cTbaTop"><h2>Top 10 to be approved</h2><p class="note">Largest requests still waiting, M THB. Click to open.</p><div class="topsum" id="ttSum"></div><div class="bars" id="chTbaTop"></div></div>
+   <div class="card c6" id="cCat"><h2>Total CAPEX by category</h2><p class="note">Solid = approved, light = to be approved, M THB. Click to filter.</p><div class="bars" id="chCat"></div></div>
+   <div class="card c6" id="cRoi"><h2>ROI payback</h2><p class="note">Months to pay back, from each project's remark. Shorter is better.</p><div class="bars" id="chRoi"></div></div>
+   <div class="card c6" id="cDept"><h2>Total CAPEX by department</h2><p class="note">Total proposed, M THB</p><div class="bars" id="chDept"></div></div>
+   <div class="card c6" id="cPf"><h2>2026 pull-forward</h2><p class="note">Spend brought into 2026, M THB</p><div class="topsum" id="pfSum"></div><div class="bars" id="chPf"></div></div>
+  </div>
+ </section>
+
+ <section id="v-projects" hidden>
+  <div class="card" style="padding:6px 8px">
+   <div class="scroll">
+   <table class="stk" id="tbl">
+    <thead><tr>
+     <th data-k="no">No</th><th data-k="project">Project</th><th data-k="category">Category</th><th data-k="dept">Dept</th>
+     <th data-k="status">Status</th><th data-k="capex" class="r">Total (M THB)</th><th data-k="pf2026" class="r">2026 PF</th><th data-k="capex2027" class="r">2027</th><th data-k="approver">Approver</th>
+    </tr></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+   </table>
+   </div>
+   <div class="empty" id="empty" hidden>No projects match. Clear the filters or key in a new project.</div>
+  </div>
+ </section>
+</main>
+<footer class="wrap" id="foot">All amounts in million Thai baht (M THB). Data: data.json in this repository (stored in k THB, shown in M THB).</footer>
+</div>
+
+<dialog id="dlg">
+ <form method="dialog" id="frm" novalidate>
+  <div class="dh"><h2 id="dlgT">Key in new project</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+   <div class="form">
+    <label class="f1 h">No<input name="no" type="number" min="0" step="1"></label>
+    <label class="f3"><span>Category <span class="req">*</span></span><input name="category" list="lCat" required></label>
+    <label class="f2"><span>Department <span class="req">*</span></span><input name="dept" list="lDept" required></label>
+    <label class="f6"><span>Project <span class="req">*</span></span><input name="project" required></label>
+    <label class="f6">Project overview / objective<textarea name="overview"></textarea></label>
+    <label class="f1 h">Priority<select name="priority"><option>H</option><option>M</option><option>L</option></select></label>
+    <label class="f2">Approval status<select name="status"><option>To be approved</option><option>Danone approved</option><option>Approved pull-forward 2026</option><option>On hold</option><option>Rejected</option></select></label>
+    <label class="f3">Approver<select name="approver"><option>Function LT, Plant Control Mgr</option><option>HHT MD &amp; FD</option><option>CFO</option></select></label>
+    <label class="f6">Remark (e.g. ROI = 6 months)<input name="remark"></label>
+    <label class="f2">Total CAPEX (M THB) <input name="capex" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label class="f2">2026 pull forward (M THB)<input name="pf2026" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label class="f2">2027 CAPEX (M THB)<input id="c27" type="text" readonly tabindex="-1" aria-describedby="qHint"></label>
+    <p class="hint" id="qHint"></p>
+    <p class="hint bad" id="err" hidden></p>
+   </div>
+  </div>
+  <div class="df">
+   <button class="btn danger sp" type="button" id="delBtn" hidden>Delete</button>
+   <button class="btn" type="button" data-close>Cancel</button>
+   <button class="btn pri" type="submit" id="saveBtn">Save project</button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="dView">
+ <div class="dh"><h2 id="vT"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+ <div class="db detail" id="vB"></div>
+ <div class="df"><button class="btn" type="button" data-close>Close</button><button class="btn pri" type="button" id="vEdit">Edit</button></div>
+</dialog>
+
+<dialog id="dGh">
+ <form method="dialog" id="ghFrm" novalidate>
+  <div class="dh"><h2>Save edits to GitHub</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+   <p class="hint" style="margin-top:0">The data is kept in <b>data.json</b> in your GitHub repository. Connect with a token that can write to the repository, and every edit you make here is saved there for everyone. The token stays in this browser only.</p>
+   <div class="form">
+    <label class="f2">Owner (user or organisation)<input name="owner" required autocomplete="off"></label>
+    <label class="f2">Repository<input name="repo" required autocomplete="off"></label>
+    <label class="f1">Branch<input name="branch" value="main" autocomplete="off"></label>
+    <label class="f1">Data file<input name="path" value="data.json" autocomplete="off"></label>
+    <label class="f6">Personal access token<input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <p class="hint">Create one at GitHub → Settings → Developer settings → Fine-grained tokens: give it access to this repository only, with <b>Contents: Read and write</b>.</p>
+    <p class="hint bad" id="ghErr" hidden></p>
+   </div>
+  </div>
+  <div class="df">
+   <button class="btn danger sp" type="button" id="ghOff">Disconnect</button>
+   <button class="btn" type="button" id="ghReload">Reload from GitHub</button>
+   <button class="btn pri" type="submit">Connect &amp; save</button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="dGs">
+ <form method="dialog" id="gsFrm" novalidate>
+  <div class="dh"><h2>Google Sheet link</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+   <p class="hint bad" id="gsNote" hidden></p>
+   <p class="hint" style="margin-top:0">The view key lets you see the data; the edit key also lets you save changes to the Google Sheet. Keys are kept in this browser only.</p>
+   <div class="form">
+    <label class="f6">Apps Script web app URL<input name="api" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="f3">View key<input name="view" type="password" autocomplete="off"></label>
+    <label class="f3">Edit key (only for people who edit)<input name="key" type="password" autocomplete="off"></label>
+    <p class="hint bad" id="gsErr" hidden></p>
+   </div>
+  </div>
+  <div class="df"><button class="btn" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Save</button></div>
+ </form>
+</dialog>
+
+<dialog id="dConfirm">
+ <div class="dh"><h2 id="cT">Confirm</h2></div>
+ <div class="db" id="cB"></div>
+ <div class="df" id="cF"></div>
+</dialog>
+
+<datalist id="lCat"></datalist><datalist id="lDept"></datalist>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button type="button" id="toastU" hidden>Undo</button></div>
+
+<script>
+{
+const SEED = [];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* amounts are stored in k THB and shown in M THB */
+const fmt = n => ((+n || 0) / 1000).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const fm1 = n => ((+n || 0) / 1000).toFixed(1);
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const plural = n => `${n} project${n === 1 ? '' : 's'}`;
+const NUMS = ['capex','pf2026','capex2027'];
+const CATS = ['GROWTH','ENABLER','SHE & Sustainability','QUALITY IMPROVEMENT','MAINTENANCE RELIABILITY','OPERATION & FACILITY IMPROVEMENT','AGRO MISSION','IT UPGRADE'];
+const catColor = {}; CATS.forEach((c, i) => catColor[c] = `var(--s${i + 1})`);
+const colorOf = c => catColor[c] || 'var(--pend)';
+const ST = {'Danone approved':'var(--ok)','Approved pull-forward 2026':'var(--info)','To be approved':'var(--pend)','On hold':'var(--s7)','Rejected':'var(--bad)','Approved':'var(--ok)','Pending':'var(--pend)'};
+const AP = ['CFO','HHT MD & FD','Function LT, Plant Control Mgr'];
+const APC = {'Function LT, Plant Control Mgr':'var(--s3)','HHT MD & FD':'var(--s1)','CFO':'var(--s7)'};
+const GRP = ['Enabler','Growth','Others'], GRPC = {Enabler:'var(--s2)', Growth:'var(--s1)', Others:'var(--s3)'};
+const grpOf = o => o.category === 'ENABLER' ? 'Enabler' : o.category === 'GROWTH' ? 'Growth' : 'Others';
+const title = s => String(s || '').toLowerCase().replace(/(^|[\s&\/(-])(\w)/g, (m, a, b) => a + b.toUpperCase()).replace(/\bShe\b/, 'SHE').replace(/\bIt\b/, 'IT');
+const isAppr = o => /approved/i.test(o.status || '') && !/to be approved/i.test(o.status || '');
+const isTba = o => !isAppr(o) && !/rejected|on hold/i.test(o.status || '');
+const tot = o => +o.capex || ((+o.pf2026 || 0) + (+o.capex2027 || 0));
+
+let items = [], sortK = 'no', sortD = 1, editing = null;
+const F = {q:'', cat:'', dept:'', status:'', appr:''};
+
+/* ---------- storage: data.json in a GitHub repository ---------- */
+const LS = 'capex.gh.draft', CK = 'capex.gh.cfg';
+/* Google Sheet: when set, the page reads the "Details" tab and edits are made in the sheet */
+const GS = {id:'1woC5hhqNibqUCpjDhy53MNx8Qd9t89FkMleWITtZELg', gid:749563135, sheet:'Details', api:'https://script.google.com/macros/s/AKfycbwp5gpMSSGeoA9SUUBSLVYLF2nQrHYyvWiy7z5p9TktETyJDMivWysTGtjjXKpoDj22WQ/exec'};
+let gsApi = GS.api, gsKey = '', gsView = '', gsCanEdit = false, gsLocked = false;
+try { gsApi = localStorage.getItem('capex.gs.api') || GS.api; gsKey = localStorage.getItem('capex.gs.key') || ''; gsView = localStorage.getItem('capex.gs.view') || ''; } catch(e){}
+const gsOn = () => !!(GS.id || gsApi);
+const apiOn = () => !!gsApi;
+let pending = 0, chain = Promise.resolve();
+async function apiCall(body){
+  const list = !body;
+  const send = async k => { const r = await fetch(gsApi, {method:'POST', cache:'no-store', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(list ? {action:'list', key:k} : {...body, key:k})});
+    try { return await r.json(); } catch(e){ throw new Error('the Apps Script did not answer (check that it is deployed with access "Anyone")'); } };
+  let j = await send(list ? (gsKey || gsView) : gsKey);
+  if (list && !j.ok && gsKey && gsView && gsKey !== gsView) j = await send(gsView); /* edit key wrong: still show the data */
+  if (!j.ok){ if (/view key/i.test(j.error || '')) gsLocked = true; throw new Error(j.error || 'request failed'); }
+  gsLocked = false; gsCanEdit = !!j.canEdit; gsAt = new Date(); return j.items;
+}
+function apiWrite(body, apply){
+  if (!gsKey){ openSheetCfg('Enter the edit key to save changes to the Google Sheet.'); return Promise.resolve(); }
+  apply(); render(); pending++; gsStatus('Saving to Google Sheet…');
+  return chain = chain.then(async () => {
+    try { const fresh = await apiCall(body); if (pending === 1){ items = fresh; render(); } }
+    catch(e){
+      if (/edit key/i.test(e.message)){ gsKey = ''; gsCanEdit = false; try { localStorage.removeItem('capex.gs.key'); } catch(x){} openSheetCfg('The edit key was not accepted. Your change was not saved.'); }
+      else toast('Not saved to Google Sheet: ' + e.message);
+      pending = 1; await refreshSheet(true);
+    }
+    finally { pending = Math.max(0, pending - 1); gsStatus(); }
+  });
+}
+const gsUrl = row => `https://docs.google.com/spreadsheets/d/${GS.id}/edit#gid=${GS.gid}${row ? '&range=A' + row : ''}`;
+let gsAt = null;
+function parseCSV(t){ const rows = []; let r = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++){ const c = t[i];
+    if (q){ if (c === '"'){ if (t[i + 1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ','){ r.push(f); f = ''; } else if (c === '\n'){ r.push(f); rows.push(r); r = []; f = ''; } else if (c !== '\r') f += c; }
+  if (f || r.length){ r.push(f); rows.push(r); } return rows; }
+async function loadSheet(){
+  if (apiOn()) return await apiCall();
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${GS.id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(GS.sheet)}&t=${Date.now()}`, {cache:'no-store'});
+  const t = await r.text();
+  if (!r.ok || /^\s*<|google\.visualization\.Query\.setResponse/.test(t)) throw new Error('the Google Sheet is not shared as "Anyone with the link can view"');
+  const g = parseCSV(t); const H = (g.shift() || []).map(h => h.replace(/\s+/g, ' ').trim().toLowerCase());
+  const find = (...k) => H.findIndex(h => k.some(x => h.startsWith(x)));
+  const ix = {no:find('no'), category:find('category'), dept:find('department'), project:H.indexOf('project'), overview:find('project overview'), priority:find('priority'), capex:find('capex'), remark:find('remark'), status:find('approval'), pf2026:find('2026'), capex2027:find('2027'), approver:find('approver')};
+  if (ix.project < 0 || ix.category < 0) throw new Error('the Details tab has no "Project" and "Category" columns');
+  const mul = k => ix[k] >= 0 && /m\s*thb/.test(H[ix[k]]) ? 1000 : 1;
+  const num = v => +String(v || '').replace(/[^\d.\-]/g, '') || 0;
+  const out = [];
+  g.forEach((row, i) => {
+    if (!(row[ix.project] || '').trim()) return;
+    const o = {id:'r' + (i + 2), row:i + 2};
+    for (const [k, j] of Object.entries(ix)) o[k] = j < 0 ? (NUMS.includes(k) ? 0 : '') : NUMS.includes(k) ? Math.round(num(row[j]) * mul(k) * 1e3) / 1e3 : k === 'no' ? num(row[j]) : k === 'overview' ? (row[j] || '').trim() : (row[j] || '').replace(/\s+/g, ' ').trim();
+    if (!o.capex) o.capex = o.pf2026 + o.capex2027;
+    if (ix.capex2027 < 0 || (!o.capex2027 && o.capex > o.pf2026)) o.capex2027 = Math.round((o.capex - o.pf2026) * 1e3) / 1e3;
+    out.push(o);
+  });
+  gsAt = new Date(); return out;
+}
+
+let gh = (() => { try { return JSON.parse(localStorage.getItem(CK)) || {}; } catch(e){ return {}; } })();
+let dirty = false, sha = null, syncing = null, again = false, lastSaved = null;
+(() => { /* guess owner/repo when served from owner.github.io/repo/ */
+  const m = /^([\w-]+)\.github\.io$/i.exec(location.hostname);
+  if (m && !gh.owner){ gh.owner = m[1]; gh.repo = location.pathname.split('/')[1] || (m[1] + '.github.io'); }
+  gh.branch ||= 'main'; gh.path ||= 'data.json';
+})();
+const saveCfg = () => { try { localStorage.setItem(CK, JSON.stringify(gh)); } catch(e){} };
+const connected = () => !!(gh.token && gh.owner && gh.repo);
+function saveLocal(){ try { localStorage.setItem(LS, JSON.stringify({dirty, items})); } catch(e){} }
+function loadDraft(){ try { const d = JSON.parse(localStorage.getItem(LS)); if (d && d.dirty && Array.isArray(d.items)) return d.items; } catch(e){} return null; }
+const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.path.split('/').map(encodeURIComponent).join('/')}${path}`,
+  {...opt, headers:{'Accept':'application/vnd.github+json', 'Authorization':'Bearer ' + gh.token, 'X-GitHub-Api-Version':'2022-11-28', ...(opt.headers || {})}, cache:'no-store'});
+const b64 = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = str => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function ghGet(){
+  const r = await api('?ref=' + encodeURIComponent(gh.branch));
+  if (r.status === 404) return {sha:null, items:null};
+  if (!r.ok) throw new Error(r.status === 401 ? 'the token was not accepted' : r.status === 403 ? 'the token has no access to this repository' : 'GitHub answered ' + r.status);
+  const j = await r.json();
+  let txt = j.content ? unb64(j.content) : null;
+  if (txt === null && j.download_url) txt = await (await fetch(j.download_url, {cache:'no-store'})).text();
+  return {sha:j.sha, items:txt ? JSON.parse(txt) : null};
+}
+async function ghPut(){
+  const body = JSON.stringify([...items].sort((a, b) => (+a.no || 0) - (+b.no || 0)), null, 1);
+  const send = () => api('', {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:'Update CAPEX data from web page', content:b64(body), branch:gh.branch, ...(sha ? {sha} : {})})});
+  let r = await send();
+  if (r.status === 409 || r.status === 422){ sha = (await ghGet()).sha; r = await send(); }
+  if (!r.ok){ const j = await r.json().catch(() => ({})); throw new Error(j.message || 'GitHub answered ' + r.status); }
+  sha = (await r.json()).content.sha;
+}
+async function sync(){
+  if (!connected() || !dirty) return status();
+  if (syncing){ again = true; return syncing; }
+  status('Saving to GitHub…');
+  syncing = (async () => {
+    try { do { again = false; await ghPut(); } while (again); dirty = false; lastSaved = new Date(); saveLocal(); }
+    catch(e){ toast('Not saved to GitHub: ' + (e.message || e)); }
+    finally { syncing = null; status(); }
+  })();
+  return syncing;
+}
+let syncT; const queueSync = () => { clearTimeout(syncT); syncT = setTimeout(sync, 700); };
+function status(msg){
+  const where = connected() ? `${gh.owner}/${gh.repo}` : '';
+  $('#mode').textContent = msg || (connected()
+    ? (dirty ? `Connected to ${where} · changes waiting to save` : `Connected to ${where} · all edits saved for everyone${lastSaved ? ' at ' + lastSaved.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : ''}`)
+    : 'Showing the data saved on GitHub. Connect GitHub to save your edits for everyone.');
+  $('#ghBar').hidden = !(dirty && !connected());
+  if (dirty && !connected()) $('#ghBarT').textContent = 'Your edits are only in this browser.';
+  $('#ghBtn').textContent = connected() ? 'GitHub ✓' : 'GitHub';
+}
+function changed(){ dirty = true; saveLocal(); render(); connected() ? queueSync() : status(); }
+async function put(o){ if (apiOn()) return apiWrite({action:'upsert', item:o}, () => { const i = items.findIndex(x => x.id === o.id); if (i < 0) items.push(o); else items[i] = o; }); const i = items.findIndex(x => x.id === o.id); if (i < 0) items.push(o); else items[i] = o; changed(); }
+async function del(id){ if (apiOn()) return apiWrite({action:'delete', id}, () => { items = items.filter(x => x.id !== id); }); items = items.filter(x => x.id !== id); changed(); }
+async function loadRemote(){
+  if (connected()){ const g = await ghGet(); sha = g.sha; if (g.items) return g.items; }
+  try { const r = await fetch(gh.path.split('/').pop() + '?t=' + Date.now(), {cache:'no-store'}); if (r.ok) return await r.json(); } catch(e){}
+  return SEED.map(o => ({...o}));
+}
+const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- derived ---------- */
+const roiOf = o => { const m = /ROI\s*=?\s*([\d.]+)\s*month/i.exec(o.remark || ''); return m ? +m[1] : null; };
+function filtered(){
+  const q = F.q.toLowerCase();
+  return items.filter(o => (!F.cat || o.category === F.cat) && (!F.dept || o.dept === F.dept) && (!F.status || o.status === F.status) && (!F.appr || o.approver === F.appr)
+    && (!q || [o.project,o.overview,o.remark,o.category,o.dept,o.no].join(' ').toLowerCase().includes(q)));
+}
+function group(list, keyFn, valFn = tot){
+  const m = new Map(); for (const o of list){ const k = keyFn(o) || '(blank)'; const g = m.get(k) || {k, v:0, n:0}; g.v += valFn(o); g.n++; m.set(k, g); }
+  return [...m.values()].sort((a, b) => b.v - a.v);
+}
+const sum = (l, f) => l.reduce((s, o) => s + (typeof f === 'function' ? f(o) : (+o[f] || 0)), 0);
+
+/* ---------- chart helpers ---------- */
+function opts(sel, label, vals, cur){ sel.innerHTML = `<option value="">${label}</option>` + vals.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join(''); }
+function renderFilters(){
+  const u = k => [...new Set(items.map(o => o[k]).filter(Boolean))].sort();
+  opts($('#fCat'), 'All categories', u('category'), F.cat);
+  opts($('#fDept'), 'All departments', u('dept'), F.dept);
+  opts($('#fStatus'), 'All statuses', u('status'), F.status);
+  opts($('#fAppr'), 'All approvers', u('approver'), F.appr);
+  $('#lCat').innerHTML = [...new Set([...CATS, ...u('category')])].map(v => `<option value="${esc(v)}">`).join('');
+  $('#lDept').innerHTML = u('dept').map(v => `<option value="${esc(v)}">`).join('');
+}
+function barRows(el, groups, total, color, opt = {}){
+  const max = Math.max(...groups.map(g => g.v), 1);
+  el.innerHTML = groups.length ? groups.map(g => `<div class="bar${opt.click ? ' click' : ''}" data-k="${esc(g.k)}" data-tip="${esc(g.tip || `${g.label || g.k}: ${fmt(g.v)} M THB · ${plural(g.n)}${total ? ' · ' + pct(g.v, total) + '%' : ''}`)}">
+    <span class="nm">${esc(g.label || g.k)}</span><span class="tr" style="display:flex;gap:2px">${g.segs ? g.segs.filter(s => s.v > 0).map(s => `<span class="fl ${s.cls || ''}" style="display:block;width:${s.v / max * 100}%;background:${s.cls === 'pf' ? '' : s.c};--c:${s.c};border-radius:0"></span>`).join('') : `<span class="fl" style="display:block;width:${g.v / max * 100}%;background:${typeof color === 'function' ? color(g) : color}"></span>`}</span>
+    <span class="vl">${esc(g.vtxt || fmt(g.v))}${total ? `<small>${pct(g.v, total)}%</small>` : ''}</span></div>`).join('') : '<div class="note">Nothing to show for this filter.</div>';
+}
+/* stacked bar + rows with value and project count */
+function stackRows(el, segs, total){
+  const live = segs.filter(s => s.v > 0);
+  el.innerHTML = live.length ? `<div class="stack">${live.map(s => `<i class="${s.cls || ''}" style="width:${s.v / (total || 1) * 100}%;${s.cls === 'pf' ? '' : 'background:' + s.c};--c:${s.c}" data-tip="${esc(`${s.label}: ${fmt(s.v)} M THB (${pct(s.v, total)}%) · ${plural(s.n)}`)}"></i>`).join('')}</div>
+    <div class="rows">${live.map(s => `<i class="sw ${s.cls || ''}" style="${s.cls === 'pf' ? '' : 'background:' + s.c};--c:${s.c}"></i><span class="nm" title="${esc(s.tip || s.label)}">${esc(s.label)}</span><span class="v">${fmt(s.v)}</span><span class="c">${plural(s.n)}</span>`).join('')}</div>` : '<div class="note">Nothing to show for this filter.</div>';
+}
+const sumLine = (v, extra) => `<span class="num">${fmt(v)}</span> <span>M THB${extra ? ' · ' + extra : ''}</span>`;
+
+/* ---------- dashboard ---------- */
+function renderDash(list){
+  const T = sum(list, tot), t26 = sum(list, 'pf2026');
+  const ap = list.filter(isAppr), tb = list.filter(isTba);
+  const A = sum(ap, tot), B = sum(tb, tot);
+  const cfoL = tb.filter(o => o.approver === 'CFO'), cfo = sum(cfoL, tot);
+  const roi = list.map(roiOf).filter(v => v != null);
+  const k = [
+    {l:'Approved (M THB)', n:fmt(A), s:`${pct(A, T)}% of total · ${plural(ap.length)}`, m:[[A, 'var(--ok)'], [T - A, 'var(--line)']]},
+    {l:'To be approved (M THB)', n:fmt(B), s:`${pct(B, T)}% of total · ${plural(tb.length)}`, m:[[B, 'var(--pend)'], [T - B, 'var(--line)']]},
+    {l:'2026 pull-forward (M THB)', n:fmt(t26), s:`${plural(list.filter(o => +o.pf2026 > 0).length)} brought forward`},
+    {l:'Pending CFO sign-off (M THB)', n:fmt(cfo), s:`${plural(cfoL.length)} · ${pct(cfo, B)}% of to be approved`},
+    {l:'Average ROI payback', n:roi.length ? (roi.reduce((a, b) => a + b, 0) / roi.length).toFixed(1) + ' mo' : '–', s:`${plural(roi.length)} state an ROI`}
+  ];
+  $('#kpis').innerHTML = k.map(x => `<div class="kpi"><div class="lbl">${x.l}</div><div class="num">${esc(x.n)}</div><div class="sub">${esc(x.s)}</div>${x.m ? `<div class="meter">${x.m.filter(m => m[0] > 0).map(m => `<i style="flex:${m[0]};background:${m[1]}"></i>`).join('')}</div>` : ''}</div>`).join('');
+
+  /* Approved: status x year, in the H-Level order */
+  const dan = ap.filter(o => o.status === 'Danone approved'), oth = ap.filter(o => o.status !== 'Danone approved');
+  const seg = (l, f, y, c, cls, label) => { const s = l.filter(o => +o[f] > 0); return {label, v:sum(s, f), n:s.length, c, cls}; };
+  $('#aSum').innerHTML = sumLine(A, `${plural(ap.length)} · ${pct(A, T)}% of total`);
+  stackRows($('#chAppr'), [
+    seg(oth, 'pf2026', 2026, 'var(--s1)', 'pf', 'Pull-forward 2026'),
+    seg(dan, 'pf2026', 2026, 'var(--green)', 'pf', 'Danone approved · 2026'),
+    seg(dan, 'capex2027', 2027, 'var(--green)', '', 'Danone approved · 2027'),
+    seg(oth, 'capex2027', 2027, 'var(--s1)', '', 'Pull-forward projects · 2027')
+  ], A);
+
+  /* To be approved by group */
+  $('#tSum').innerHTML = sumLine(B, `${plural(tb.length)} · ${pct(B, T)}% of total`);
+  stackRows($('#chTba'), GRP.map(g => { const l = tb.filter(o => grpOf(o) === g); return {label:g, v:sum(l, tot), n:l.length, c:GRPC[g], tip:g === 'Others' ? 'Others: ' + [...new Set(l.map(o => title(o.category)))].join(', ') : g}; }), B);
+
+  /* approver for what's left */
+  $('#lSum').innerHTML = sumLine(B, plural(tb.length));
+  stackRows($('#chLvl'), AP.map(a => { const l = tb.filter(o => o.approver === a); return {label:a, v:sum(l, tot), n:l.length, c:APC[a]}; }).concat(
+    group(tb.filter(o => !AP.includes(o.approver)), o => o.approver).map(g => ({label:g.k, v:g.v, n:g.n, c:'var(--pend)'}))), B);
+
+  /* approved projects, split bars */
+  const split = o => [{v:+o.pf2026 || 0, c:colorOf(o.category), cls:'pf'}, {v:+o.capex2027 || 0, c:colorOf(o.category)}];
+  const apl = [...ap].sort((a, b) => tot(b) - tot(a)).map(o => ({k:o.id, label:o.project, v:tot(o), n:1, segs:split(o), tip:`${o.project} — ${o.status}\nTotal ${fmt(tot(o))} M THB = 2026 ${fmt(o.pf2026)} + 2027 ${fmt(o.capex2027)}`}));
+  $('#apSum').innerHTML = sumLine(A, `${plural(ap.length)} · 2026 ${fmt(sum(ap, 'pf2026'))} + 2027 ${fmt(sum(ap, 'capex2027'))}`);
+  barRows($('#chApList'), apl, A, null, {click:true});
+
+  /* top 10 to be approved */
+  const tt = [...tb].sort((a, b) => tot(b) - tot(a)).slice(0, 10);
+  $('#ttSum').innerHTML = sumLine(sum(tt, tot), `top ${tt.length} of ${fmt(B)} M THB (${pct(sum(tt, tot), B)}%)`);
+  barRows($('#chTbaTop'), tt.map(o => ({k:o.id, label:o.project, v:tot(o), n:1, tip:`${o.project} — ${title(o.category)} · ${o.approver}: ${fmt(tot(o))} M THB`})), B, g => colorOf(items.find(o => o.id === g.k)?.category), {click:true});
+
+  /* category: approved solid + to be approved light */
+  const cats = group(list, o => o.category).map(g => { const l = list.filter(o => o.category === g.k), a = sum(l.filter(isAppr), tot), b = g.v - a;
+    return {...g, label:title(g.k), segs:[{v:a, c:colorOf(g.k)}, {v:b, c:colorOf(g.k), cls:'lt'}], tip:`${title(g.k)}: ${fmt(g.v)} M THB · approved ${fmt(a)} · to be approved ${fmt(b)} · ${plural(g.n)}`}; });
+  barRows($('#chCat'), cats, T, null, {click:true});
+
+  /* ROI */
+  const roiL = list.filter(o => roiOf(o) != null).map(o => ({k:o.id, label:o.project, v:roiOf(o), n:1, vtxt:roiOf(o) + ' mo', tip:`${o.project}: payback ${roiOf(o)} months on ${fmt(tot(o))} M THB`})).sort((a, b) => a.v - b.v);
+  barRows($('#chRoi'), roiL, 0, g => g.v <= 6 ? 'var(--ok)' : g.v <= 9 ? 'var(--s1)' : 'var(--warn)', {click:true});
+  if (roiL.length) $('#chRoi').insertAdjacentHTML('beforeend', `<div class="legend" style="margin-top:8px"><span><i class="dot" style="background:var(--ok)"></i>≤ 6 months</span><span><i class="dot" style="background:var(--s1)"></i>6–9 months</span><span><i class="dot" style="background:var(--warn)"></i>&gt; 9 months</span></div>`);
+
+  /* department */
+  const norm = d => (d || '').toLowerCase().replace(/\s+/g, '');
+  let depts = group(list, o => norm(o.dept)).map(g => { const lab = list.find(o => norm(o.dept) === g.k)?.dept || g.k; return {...g, label:lab}; });
+  if (depts.length > 12){ const rest = depts.slice(11); depts = depts.slice(0, 11).concat({k:'other', label:`Other (${rest.length} depts)`, v:sum(rest, 'v'), n:sum(rest, 'n'), tip:'Other: ' + rest.map(g => g.label).join(', ')}); }
+  barRows($('#chDept'), depts, T, 'var(--green)');
+
+  /* 2026 pull-forward */
+  const pf = list.filter(o => +o.pf2026 > 0).sort((a, b) => b.pf2026 - a.pf2026).map(o => ({k:o.id, label:o.project, v:+o.pf2026, n:1, tip:`${o.project}: ${fmt(o.pf2026)} M THB in 2026 · ${o.status}`}));
+  $('#pfSum').innerHTML = sumLine(t26, `${plural(pf.length)} · ${pct(t26, T)}% of total`);
+  barRows($('#chPf'), pf, 0, 'var(--s1)', {click:true});
+}
+function renderTable(list){
+  const s = [...list].sort((a, b) => { const x = sortK === 'capex' ? tot(a) : a[sortK], y = sortK === 'capex' ? tot(b) : b[sortK]; return (NUMS.includes(sortK) || sortK === 'no' ? (+x || 0) - (+y || 0) : String(x ?? '').localeCompare(String(y ?? ''))) * sortD; });
+  $('#tbl tbody').innerHTML = s.map(o => `<tr data-id="${esc(o.id)}" tabindex="0">
+    <td>${esc(o.no)}</td><td><b>${esc(o.project)}</b><span class="sm">${esc(o.remark)}</span></td>
+    <td><span class="pill"><i class="dot" style="background:${colorOf(o.category)}"></i>${esc(title(o.category))}</span></td><td>${esc(o.dept)}</td>
+    <td><span class="pill"><i class="dot" style="background:${ST[o.status] || 'var(--pend)'}"></i>${esc(o.status)}</span></td>
+    <td class="r"><b>${fmt(tot(o))}</b></td><td class="r">${o.pf2026 ? fmt(o.pf2026) : '–'}</td><td class="r">${o.capex2027 ? fmt(o.capex2027) : '–'}</td><td>${esc(o.approver)}</td></tr>`).join('');
+  $('#tbl tfoot').innerHTML = `<tr><td></td><td>Total · ${plural(list.length)}</td><td></td><td></td><td></td><td class="r">${fmt(sum(list, tot))}</td><td class="r">${fmt(sum(list, 'pf2026'))}</td><td class="r">${fmt(sum(list, 'capex2027'))}</td><td></td></tr>`;
+  $('#tbl thead').querySelectorAll('th').forEach(th => { th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (th.dataset.k === sortK ? (sortD > 0 ? ' ▲' : ' ▼') : ''); });
+  $('#empty').hidden = !!list.length;
+}
+function render(){
+  renderFilters();
+  const list = filtered();
+  const T = sum(items, tot), A = sum(items.filter(isAppr), tot), tb = items.filter(isTba), B = sum(tb, tot), cfo = sum(tb.filter(o => o.approver === 'CFO'), tot);
+  $('#headline').textContent = items.length ? `${pct(A, T)}% of the proposed 2027 CAPEX is already approved` : '2027 CAPEX plan';
+  $('#subline').textContent = `${fm1(B)} M THB across ${plural(tb.length)} still needs approval, ${fm1(cfo)} M THB of it at CFO level.`;
+  /* hero box follows the filters */
+  const fT = sum(list, tot);
+  $('#bigScope').textContent = list.length === items.length ? '' : '· filtered';
+  topList = list; drawTop();
+  $('#count').textContent = list.length === items.length ? plural(items.length) : `${list.length} of ${plural(items.length)} · ${fmt(fT)} M THB`;
+  renderDash(list); renderTable(list);
+}
+
+
+/* ---------- top column chart: total proposed → approved → to be approved ---------- */
+let topList = [];
+const svgEl = $('#topSvg');
+function wrapTxt(t, px, fs){ const max = Math.max(6, Math.floor(px / (fs * .56))), out = []; let line = '';
+  for (const w of String(t).split(' ')){ if ((line + ' ' + w).trim().length > max && line){ out.push(line); line = w; } else line = (line + ' ' + w).trim(); }
+  if (line) out.push(line); return out; }
+function drawTop(){
+  const W = svgEl.clientWidth, H = svgEl.clientHeight; if (!W || !H) return;
+  const L = topList, ap = L.filter(isAppr), tb = L.filter(isTba);
+  const dan = ap.filter(o => o.status === 'Danone approved'), oth = ap.filter(o => o.status !== 'Danone approved');
+  const T26 = sum(L, 'pf2026'), T27 = sum(L, 'capex2027'), T = T26 + T27;
+  const d26 = sum(dan, 'pf2026'), d27 = sum(dan, 'capex2027'), o26 = sum(oth, 'pf2026'), o27 = sum(oth, 'capex2027'), A = d26 + d27 + o26 + o27;
+  const G = GRP.map(g => { const l = tb.filter(o => grpOf(o) === g); return {g, v:sum(l, tot), n:l.length}; }), B = sum(G, 'v');
+  const fs = W < 480 ? 10.5 : 12, top = 28, bot = H - (W < 640 ? 54 : 36), k = T ? (bot - top) / T : 0;
+  const nar = W < 640, cw = nar ? W * .15 : Math.max(40, Math.min(108, W * .13)), x1 = 2, x2 = W * (nar ? .31 : .355), x3 = W * (nar ? .575 : .70);
+  const C = {y26:'#f6d55c', m27:'#dcaad8', blue:'#bfe0f5', pale:'#fbf1b0', tb:['#f6bfa8','#f9d3c2','#fde6dc']};
+  let o = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+  const tx = (x, y, t, a = 'start', cls = '', size = fs, w = 400) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${size}" font-weight="${w}" class="${cls}">${esc(t)}</text>`;
+  /* stack one column bottom→top; returns the segments with their y */
+  const col = (x, segs) => { let y = bot; return segs.map(s => { const h = s.v > 0 ? Math.max(3, s.v * k) : 0; y -= h; const r = {...s, y, h};
+      if (h) o += `<rect class="sg" x="${x}" y="${y}" width="${cw}" height="${h}" fill="${s.c}" data-tip="${esc(s.tip)}"/>` + (h >= 15 ? tx(x + cw / 2, y + h / 2 + 4, fm1(s.v), 'middle', 'in', fs) : '');
+      return r; }); };
+  o += `<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="currentColor" stroke-width="1.2"/>`;
+  /* column 1: total proposed */
+  const c1 = col(x1, [{v:T27, c:C.m27, tip:`2027 CAPEX: ${fm1(T27)} M THB`}, {v:T26, c:C.y26, tip:`Pull-forward 2026: ${fm1(T26)} M THB · ${plural(L.filter(o => +o.pf2026 > 0).length)}`}]);
+  const c1top = bot - T * k;
+  o += tx(x1 + cw / 2, c1top - 8, fm1(T), 'middle', '', fs + 4, 700);
+  const s26 = c1[1];
+  if (s26.h){ const bx = x1 + cw + 6; o += `<path class="br" d="M${bx} ${s26.y}h5V${s26.y + s26.h}h-5M${bx + 5} ${s26.y + s26.h / 2}h4"/>` + tx(bx + 14, s26.y + s26.h / 2 + 4, 'Pull-forward 2026', 'start', '', fs); }
+  /* column 2: approved */
+  const c2 = col(x2, [{v:o27, c:C.pale, tip:`Approved pull-forward items in 2027: ${fm1(o27)} M THB`}, {v:d27, c:C.blue, tip:`Danone approved, 2027: ${fm1(d27)} M THB`},
+    {v:d26, c:C.y26, tip:`Danone approved, 2026 pull-forward: ${fm1(d26)} M THB`}, {v:o26, c:C.y26, tip:`Approved pull-forward 2026: ${fm1(o26)} M THB · ${plural(oth.length)}`}]);
+  const c2top = bot - A * k;
+  if (A) o += tx(x2 + cw / 2, c2top - 8, fm1(A), 'middle', '', fs + 4, 700);
+  const gap2 = x3 - x2 - cw - 22, bx2 = x2 + cw + 8;
+  if (d26 + d27){ const y0 = c2[2].h ? c2[2].y : c2[1].y, y1 = c2[1].h ? c2[1].y + c2[1].h : c2[2].y + c2[2].h;
+    o += `<rect class="dan" x="${x2 - 3}" y="${y0 - 2}" width="${cw + 6}" height="${y1 - y0 + 4}"/>`;
+    if (!nar) o += `<path class="br" d="M${bx2} ${y0}h5V${y1}h-5M${bx2 + 5} ${(y0 + y1) / 2}h4"/>`;
+    if (nar) o += `<rect class="dan" x="2" y="${H - 13}" width="16" height="10"/>` + tx(24, H - 4, `Danone approved (project UNLOCK) ${fm1(d26 + d27)} · ${plural(dan.length)}`, 'start', '', fs - .5, 600);
+    const ln = nar ? [] : [...wrapTxt('Danone approved (project UNLOCK)', gap2, fs), `${fm1(d26 + d27)} · ${plural(dan.length)}`];
+    const cy = Math.min((y0 + y1) / 2, bot - (ln.length + .6) * (fs + 3)); ln.forEach((t, i) => o += tx(bx2 + 14, cy + 4 + (i - (ln.length - 1) / 2) * (fs + 3), t, 'start', i === ln.length - 1 ? 'mu' : '', fs, i === ln.length - 1 ? 400 : 600)); }
+  if (o26){ o += tx(bx2, c2[3].y + 3, nar ? `${fm1(o26)} PF 2026` : `${fm1(o26)} pull-forward 2026`, 'start', 'mu', fs - .5); }
+  if (o27){ o += `<path class="br" d="M${x2 + cw + 2} ${bot - 2}h${bx2 + 12 - x2 - cw}"/>` + tx(bx2 + 14, bot - 2, nar ? fm1(o27) : `${fm1(o27)} approved PF items`, 'start', 'mu', fs - .5); }
+  /* arrow: pull-forward moves into approved */
+  if (s26.h && (d26 + o26)){ const sy = s26.y + s26.h + 6, ey = c2[2].h ? c2[2].y + c2[2].h / 2 : c2[3].y + 4;
+    o += `<path d="M${x1 + cw + 10} ${sy}L${x2 - 8} ${ey}" stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>`; }
+  /* column 3: to be approved, by group */
+  const c3 = col(x3, [...G].reverse().map((g, i) => ({v:g.v, c:C.tb[2 - i], tip:`${g.g}: ${fm1(g.v)} M THB · ${plural(g.n)}`})));
+  const c3top = bot - B * k;
+  if (B) o += tx(x3 + cw / 2, c3top - 8, fm1(B), 'middle', '', fs + 4, 700);
+  /* group list beside column 3, spaced so lines never collide */
+  const lx = x3 + cw + 10; let lastY = -1e9;
+  [...c3].reverse().forEach((s, i) => { if (!s.h) return; const g = G[i]; let y = Math.max(s.y + s.h / 2 + 4, lastY + fs + 4); lastY = y;
+    o += `<rect x="${lx}" y="${y - fs + 2}" width="${fs - 2}" height="${fs - 2}" rx="2" fill="${s.c}" stroke="currentColor" stroke-width=".6"/>` + tx(lx + fs + 2, y, `${g.g} ${fm1(g.v)}`, 'start', '', fs); });
+  /* axis labels */
+  [[x1, 'Total proposed', L.length], [x2, 'Approved', ap.length], [x3, 'To be approved', tb.length]].forEach(([x, t, n]) => {
+    o += tx(x + cw / 2, bot + 15, t, 'middle', '', fs, 700) + tx(x + cw / 2, bot + 29, plural(n), 'middle', 'mu', fs - 1); });
+  svgEl.innerHTML = o;
+}
+const topRO = new ResizeObserver(drawTop); topRO.observe(svgEl);
+/* ---------- routing & slide fit ---------- */
+function route(){
+  const v = location.hash === '#projects' ? 'projects' : 'dashboard';
+  $('#v-dashboard').hidden = v !== 'dashboard'; $('#v-projects').hidden = v !== 'projects';
+  $('#nav-dashboard').removeAttribute('aria-current'); $('#nav-projects').removeAttribute('aria-current');
+  $('#nav-' + v).setAttribute('aria-current', 'page');
+}
+addEventListener('hashchange', route);
+let slidePref = true; try { slidePref = localStorage.getItem('capex.slide') !== '0'; } catch(e){}
+function fit(){
+  const on = slidePref && location.hash !== '#projects' && innerWidth >= 1024 && innerHeight >= 500;
+  document.body.classList.toggle('slide', on);
+  $('#slideBtn').textContent = slidePref ? 'Scroll view' : 'Slide 16:9';
+  const st = $('#stage');
+  if (on){ const k = Math.min(innerWidth / 1600, innerHeight / 900); st.style.transform = `translate(${(innerWidth - 1600 * k) / 2}px,${(innerHeight - 900 * k) / 2}px) scale(${k})`; }
+  else st.style.transform = '';
+}
+addEventListener('resize', fit); addEventListener('hashchange', fit);
+$('#slideBtn').addEventListener('click', () => { slidePref = !slidePref; try { localStorage.setItem('capex.slide', slidePref ? '1' : '0'); } catch(e){} fit(); });
+
+/* ---------- dialogs ---------- */
+const frm = $('#frm');
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+function openForm(o){
+  if (apiOn() && !gsCanEdit){ openSheetCfg(gsLocked ? 'Enter the view key to see the CAPEX data.' : 'Enter the edit key to add or change projects.'); return; }
+  if (gsOn() && !apiOn()){ window.open(gsUrl(o ? o.row : Math.max(1, ...items.map(x => x.row || 0)) + 1), '_blank', 'noopener'); return; }
+  editing = o || null;
+  $('#dlgT').textContent = o ? 'Edit project' : 'Key in new project';
+  $('#delBtn').hidden = !o; $('#err').hidden = true;
+  const d = o ? {...o, capex:tot(o)} : {no:Math.max(0, ...items.map(x => +x.no || 0)) + 1, priority:'H', status:'To be approved', approver:AP[2], category:F.cat || '', dept:''};
+  for (const el of frm.elements) if (el.name) el.value = d[el.name] == null || (NUMS.includes(el.name) && !d[el.name]) ? '' : NUMS.includes(el.name) ? +(d[el.name] / 1000).toFixed(6) : d[el.name];
+  qHint(); $('#dlg').showModal(); frm.elements.project.focus();
+}
+function readForm(){
+  const o = {};
+  for (const el of frm.elements) if (el.name) o[el.name] = NUMS.includes(el.name) ? (el.value === '' ? 0 : Math.round(+el.value * 1e6) / 1e3) : el.name === 'no' ? (el.value === '' ? 0 : +el.value) : el.value.trim();
+  o.capex2027 = Math.round((o.capex - o.pf2026) * 1e3) / 1e3;
+  return o;
+}
+function qHint(){
+  const o = readForm(), h = $('#qHint');
+  $('#c27').value = o.capex ? fmt(o.capex2027) : '';
+  h.textContent = !o.capex ? '2027 CAPEX is worked out as total minus 2026 pull-forward.' : o.capex2027 < 0 ? 'The 2026 pull-forward is larger than the total.' : `2027 CAPEX = ${fmt(o.capex)} − ${fmt(o.pf2026)} = ${fmt(o.capex2027)} M THB.`;
+  const sug = o.capex >= 4000 ? 'CFO' : o.capex >= 1500 ? 'HHT MD & FD' : 'Function LT, Plant Control Mgr';
+  if (o.capex && sug !== o.approver && o.status === 'To be approved') h.textContent += ` Similar-sized projects in this plan go to ${sug}.`;
+}
+frm.addEventListener('input', qHint);
+frm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const o = readForm();
+  const miss = ['project','category','dept'].filter(k => !o[k]);
+  if (miss.length){ $('#err').textContent = 'Please fill in: ' + miss.join(', ') + '.'; $('#err').hidden = false; frm.elements[miss[0]].focus(); return; }
+  if (o.capex < 0 || o.pf2026 < 0){ $('#err').textContent = 'Amounts cannot be negative.'; $('#err').hidden = false; return; }
+  if (o.capex2027 < 0){ $('#err').textContent = 'The 2026 pull-forward cannot be larger than the total CAPEX.'; $('#err').hidden = false; return; }
+  o.id = editing ? editing.id : newId();
+  const before = editing ? {...editing} : null;
+  $('#saveBtn').disabled = true;
+  try { await put(o); $('#dlg').close(); toast(before ? 'Project updated' : 'Project added', before ? () => put(before) : () => del(o.id)); }
+  catch(err){ $('#err').textContent = 'Could not save: ' + (err.message || err); $('#err').hidden = false; }
+  $('#saveBtn').disabled = false;
+});
+$('#delBtn').addEventListener('click', () => {
+  const o = editing;
+  confirmBox('Delete project?', `“${o.project}” (${fmt(tot(o))} M THB) will be removed from the register.`, [['Cancel'], ['Delete', async () => { await del(o.id); $('#dlg').close(); toast('Project deleted', () => put(o)); }, 'danger']]);
+});
+function confirmBox(t, body, btns){
+  $('#cT').textContent = t; $('#cB').textContent = body;
+  $('#cF').innerHTML = ''; btns.forEach(([l, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = l;
+    b.onclick = async () => { $('#dConfirm').close(); if (fn) { try { await fn(); } catch(e){ toast('Failed: ' + (e.message || e)); } } }; $('#cF').append(b); });
+  $('#dConfirm').showModal();
+}
+function viewProject(id){
+  const o = items.find(x => x.id === id); if (!o) return;
+  $('#vT').textContent = o.project;
+  const f = (l, v) => `<div><dt>${l}</dt><dd>${esc(v || '–')}</dd></div>`;
+  $('#vB').innerHTML = `<div class="row">${f('No', o.no)}${f('Category', title(o.category))}${f('Department', o.dept)}${f('Priority', o.priority)}</div>
+   <div class="row">${f('Approval status', o.status)}${f('Approver', o.approver)}${f('Remark', o.remark)}</div>
+   <div class="row">${f('Total CAPEX (M THB)', fmt(tot(o)))}${f('2026 pull forward (M THB)', fmt(o.pf2026))}${f('2027 CAPEX (M THB)', fmt(o.capex2027))}</div>
+   ${f('Overview / objective', o.overview)}`;
+  $('#vEdit').textContent = gsOn() && !apiOn() ? 'Edit in Google Sheet' : 'Edit'; $('#vEdit').onclick = () => { $('#dView').close(); openForm(o); };
+  $('#dView').showModal();
+}
+
+/* ---------- toast & tooltip ---------- */
+let tt;
+function toast(msg, undo){
+  $('#toastT').textContent = msg; const u = $('#toastU'); u.hidden = !undo;
+  u.onclick = async () => { $('#toast').hidden = true; try { await undo(); } catch(e){} };
+  $('#toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('#toast').hidden = true, 6000);
+}
+const tip = $('#tip');
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest?.('[data-tip]');
+  if (!t){ tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+});
+
+/* ---------- events ---------- */
+$('#addBtn').addEventListener('click', () => openForm());
+$('#q').addEventListener('input', e => { F.q = e.target.value; render(); });
+[['#fCat','cat'],['#fDept','dept'],['#fStatus','status'],['#fAppr','appr']].forEach(([s, k]) => $(s).addEventListener('change', e => { F[k] = e.target.value; render(); }));
+$('#clr').addEventListener('click', () => { Object.keys(F).forEach(k => F[k] = ''); $('#q').value = ''; render(); });
+$('#chCat').addEventListener('click', e => { const b = e.target.closest('.bar'); if (b){ F.cat = F.cat === b.dataset.k ? '' : b.dataset.k; render(); } });
+['#chApList','#chTbaTop','#chPf','#chRoi'].forEach(s => $(s).addEventListener('click', e => { const b = e.target.closest('.bar'); if (b) viewProject(b.dataset.k); }));
+$('#tbl tbody').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) viewProject(r.dataset.id); });
+$('#tbl tbody').addEventListener('keydown', e => { if (e.key === 'Enter'){ const r = e.target.closest('tr'); if (r) viewProject(r.dataset.id); } });
+$('#tbl thead').addEventListener('click', e => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.k; sortD = sortK === k ? -sortD : (NUMS.includes(k) ? -1 : 1); sortK = k; render(); });
+
+/* ---------- Excel ---------- */
+let xl;
+function loadXLSX(){
+  return xl ||= new Promise((ok, no) => { if (window.XLSX) return ok(window.XLSX); const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = () => ok(window.XLSX); s.onerror = () => { xl = null; no(new Error('Excel library did not load')); }; document.head.append(s); });
+}
+const COLS = [['no','No'],['category','Category'],['dept','Department'],['project','Project'],['overview','Project Overview / Objective'],['priority','Priority'],['capex','CAPEX (M THB)'],['remark','Remark'],['status','Approval Status'],['pf2026','2026 Pull forward (M THB)'],['capex2027','2027 CAPEX (M THB)'],['approver','Approver']];
+$('#expBtn').addEventListener('click', async () => {
+  try {
+    const X = await loadXLSX();
+    const rows = [...items].sort((a, b) => (+a.no || 0) - (+b.no || 0)).map(o => Object.fromEntries(COLS.map(([k, h]) => [h, k === 'capex' ? tot(o) / 1000 : NUMS.includes(k) ? ((+o[k] || 0) / 1000 || null) : o[k]])));
+    const ws = X.utils.json_to_sheet(rows, {header:COLS.map(c => c[1])});
+    ws['!cols'] = COLS.map(([k]) => ({wch: k === 'overview' ? 60 : k === 'project' ? 40 : 14}));
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Details');
+    const data = X.write(wb, {bookType:'xlsx', type:'array'});
+    const blob = new Blob([data], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const name = `2027_CAPEX_List_${new Date().toLocaleDateString('en-CA')}.xlsx`;
+    const dl = null;
+    if (dl) { await dl.save({filename:name, data:blob}); toast('Excel file saved'); }
+    else if (!window.claude) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); toast('Excel file downloaded'); }
+    else toast('Downloads are not available in this view');
+  } catch(e){ toast('Export failed: ' + (e.message || e)); }
+});
+$('#impBtn').addEventListener('click', () => $('#impFile').click());
+$('#impFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const X = await loadXLSX();
+    const wb = X.read(await f.arrayBuffer());
+    const norm = c => String(c ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+    /* find the project list: prefer a "Details" sheet, else the first sheet with Category + Project headers */
+    let aoa, hi = -1;
+    for (const n of [...wb.SheetNames].sort((a, b) => (b.toLowerCase() === 'details') - (a.toLowerCase() === 'details'))){
+      const g = X.utils.sheet_to_json(wb.Sheets[n], {header:1, defval:null});
+      const i = g.findIndex(r => r.some(c => norm(c) === 'project') && r.some(c => norm(c) === 'category'));
+      if (i >= 0){ aoa = g; hi = i; break; }
+    }
+    if (hi < 0) throw new Error('no sheet with "Category" and "Project" columns');
+    const H = aoa[hi].map(norm);
+    const find = (...keys) => H.findIndex(h => keys.some(k => h.startsWith(k)));
+    const idx = {no:find('no') < 0 ? 0 : find('no'), category:find('category'), dept:find('department'), project:H.indexOf('project'), overview:find('project overview'), priority:find('priority'),
+      capex:find('capex'), remark:find('remark'), status:find('approval'), pf2026:find('2026'), capex2027:find('2027'), approver:find('approver')};
+    const scale = k => idx[k] >= 0 && /m\s*thb/.test(H[idx[k]]) ? 1000 : 1; /* M THB file → stored k THB */
+    const clean = v => String(v ?? '').replace(/\s+/g, ' ').trim();
+    const rows = aoa.slice(hi + 1).filter(r => r[idx.project] && idx.category >= 0 && r[idx.category]).map((r, i) => {
+      const o = {id:newId() + i};
+      for (const [k, j] of Object.entries(idx)) o[k] = j < 0 ? (NUMS.includes(k) ? 0 : '') : NUMS.includes(k) ? Math.round((+r[j] || 0) * scale(k) * 1e3) / 1e3 : k === 'no' ? (+r[j] || 0) : k === 'overview' ? String(r[j] ?? '').trim() : clean(r[j]);
+      if (!o.capex) o.capex = o.pf2026 + o.capex2027;
+      if (idx.capex2027 < 0 || (!o.capex2027 && o.capex > o.pf2026)) o.capex2027 = Math.round((o.capex - o.pf2026) * 1e3) / 1e3;
+      return o;
+    });
+    if (!rows.length) throw new Error('no project rows found');
+    confirmBox('Import ' + plural(rows.length), `From “${f.name}”: ${fmt(sum(rows, tot))} M THB total, ${fmt(sum(rows.filter(isAppr), tot))} approved. Replace the current ${plural(items.length)}, or add these to them?`, [
+      ['Cancel'],
+      ['Add to current', async () => { if (apiOn()) { await apiWrite({action:'upsertMany', items:rows}, () => items.push(...rows)); toast(plural(rows.length) + ' added'); return; } for (const o of rows) await put(o); toast(plural(rows.length) + ' added'); }],
+      ['Replace all', async () => { if (apiOn()) { await apiWrite({action:'replace', items:rows}, () => { items = [...rows]; }); toast('Register replaced with ' + plural(rows.length)); return; } const old = [...items]; for (const o of old) await del(o.id); for (const o of rows) await put(o); toast('Register replaced with ' + plural(rows.length)); }, 'pri']
+    ]);
+  } catch(err){ toast('Import failed: ' + (err.message || err)); }
+});
+
+/* ---------- start ---------- */
+route(); fit();
+async function start(){
+  if (gsOn()) return startSheet();
+  status('Loading data…');
+  const draft = loadDraft();
+  try {
+    const remote = await loadRemote();
+    if (draft){ items = draft; dirty = true; } else items = remote;
+  } catch(e){ items = draft || SEED.map(o => ({...o})); dirty = !!draft; toast('Could not read GitHub: ' + (e.message || e)); }
+  render(); status(); if (dirty && connected()) sync();
+}
+/* ---------- Google Sheet mode ---------- */
+async function refreshSheet(quiet){
+  if (pending > (quiet === true ? 0 : 99)) return;
+  try { items = await loadSheet(); render(); gsStatus(); if (!quiet) toast('Updated from Google Sheet'); }
+  catch(e){
+    if (gsLocked){ items = []; render(); gsStatus(); $('#subline').textContent = 'Enter the view key to see the CAPEX data.'; return; }
+    $('#mode').textContent = 'Could not read the Google Sheet: ' + (e.message || e); if (!items.length){ items = SEED.map(o => ({...o})); render(); } }
+}
+function gsStatus(msg){
+  if (msg){ $('#mode').textContent = msg; return; }
+  if (apiOn() && gsLocked){ $('#mode').innerHTML = 'Locked · <button type="button" class="lnk" id="gsKeyBtn">enter view key</button> to see the data'; $('#gsKeyBtn').onclick = () => openSheetCfg(); return; }
+  const lead = apiOn() ? (gsCanEdit ? 'Linked to Google Sheet · edits save automatically' : 'View only · <button type="button" class="lnk" id="gsKeyBtn">enter edit key</button> to make changes') : 'Data from Google Sheet';
+  $('#mode').innerHTML = `${lead} · updated ${gsAt ? gsAt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '–'} · <a href="${gsUrl()}" target="_blank" rel="noopener">Open sheet</a> · <button type="button" class="lnk" id="gsRef">Refresh</button>`;
+  $('#gsRef').onclick = () => refreshSheet();
+  if ($('#gsKeyBtn')) $('#gsKeyBtn').onclick = () => openSheetCfg();
+}
+async function startSheet(){
+  document.body.classList.add('gs');
+  if (!apiOn()){ $('#addBtn').textContent = '✎ Edit in Google Sheet'; $('#impBtn').hidden = true; }
+  $('#ghBtn').textContent = apiOn() ? 'Sheet ✓' : 'Sheet'; $('#ghBtn').title = 'Google Sheet link and edit key'; 
+  $('#mode').textContent = 'Loading data from Google Sheet…';
+  await refreshSheet(true);
+  if (gsLocked) openSheetCfg(gsView || gsKey ? 'The view key was not accepted.' : 'Enter the view key to see the CAPEX data.');
+  setInterval(() => { if (!document.hidden) refreshSheet(true); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && gsAt && Date.now() - gsAt > 15000) refreshSheet(true); });
+}
+function openSheetCfg(note){
+  const f = $('#gsFrm'); f.elements.api.value = gsApi || ''; f.elements.key.value = gsKey || ''; f.elements.view.value = gsView || '';
+  $('#gsNote').textContent = note || ''; $('#gsNote').hidden = !note; $('#gsErr').hidden = true; $('#dGs').showModal();
+}
+$('#gsFrm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, api = f.elements.api.value.trim(), key = f.elements.key.value.trim(), view = f.elements.view.value.trim();
+  if (api && !/^https:\/\/script\.google(usercontent)?\.com\//.test(api)){ $('#gsErr').textContent = 'The web app URL should start with https://script.google.com/'; $('#gsErr').hidden = false; return; }
+  const old = [gsApi, gsKey, gsView]; gsApi = api || GS.api; gsKey = key; gsView = view;
+  try {
+    if (apiOn()){ items = await apiCall(); if (key && !gsCanEdit) throw new Error('the edit key was not accepted'); }
+    try { api ? localStorage.setItem('capex.gs.api', api) : localStorage.removeItem('capex.gs.api'); key ? localStorage.setItem('capex.gs.key', key) : localStorage.removeItem('capex.gs.key'); view ? localStorage.setItem('capex.gs.view', view) : localStorage.removeItem('capex.gs.view'); } catch(x){}
+    $('#dGs').close(); location.reload();
+  } catch(x){ [gsApi, gsKey, gsView] = old; $('#gsErr').textContent = 'Could not connect: ' + (x.message || x); $('#gsErr').hidden = false; }
+});
+/* GitHub dialog */
+const gf = $('#ghFrm');
+function openGh(){ if (gsOn()) return openSheetCfg(); for (const k of ['owner','repo','branch','path','token']) gf.elements[k].value = gh[k] || ''; $('#ghErr').hidden = true; $('#ghOff').hidden = !connected(); $('#dGh').showModal(); }
+$('#ghBtn').addEventListener('click', openGh);
+$('#ghSaveNow').addEventListener('click', openGh);
+$('#ghDiscard').addEventListener('click', () => confirmBox('Discard your edits?', 'Edits made in this browser that are not on GitHub will be lost, and the page will show the data saved on GitHub.', [['Cancel'],
+  ['Discard', async () => { dirty = false; localStorage.removeItem(LS); items = await loadRemote(); render(); status(); toast('Showing the data saved on GitHub'); }, 'danger']]));
+gf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = Object.fromEntries(['owner','repo','branch','path','token'].map(k => [k, gf.elements[k].value.trim()]));
+  const err = t => { $('#ghErr').textContent = t; $('#ghErr').hidden = false; };
+  if (!v.owner || !v.repo || !v.token) return err('Fill in owner, repository and token.');
+  const old = gh; gh = {...v, branch:v.branch || 'main', path:v.path || 'data.json'};
+  try {
+    const g = await ghGet(); sha = g.sha; saveCfg(); $('#dGh').close();
+    if (dirty) { await sync(); toast('Connected · your edits are saved to GitHub'); }
+    else { if (g.items){ items = g.items; render(); } status(); toast('Connected to GitHub'); }
+  } catch(x){ gh = old; err('Could not connect: ' + (x.message || x)); }
+});
+$('#ghOff').addEventListener('click', () => { delete gh.token; saveCfg(); $('#dGh').close(); status(); toast('Disconnected: the token was removed from this browser'); });
+$('#ghReload').addEventListener('click', async () => {
+  if (dirty && !confirm('Your unsaved edits will be replaced by the data on GitHub. Continue?')) return;
+  try { const v = Object.fromEntries(['owner','repo','branch','path','token'].map(k => [k, gf.elements[k].value.trim()])); if (v.owner && v.repo) gh = {...gh, ...v, branch:v.branch || 'main', path:v.path || 'data.json'};
+    dirty = false; localStorage.removeItem(LS); items = await loadRemote(); render(); status(); $('#dGh').close(); toast('Reloaded'); }
+  catch(x){ $('#ghErr').textContent = 'Could not reload: ' + (x.message || x); $('#ghErr').hidden = false; }
+});
+render();
+start();
+}
+</script>
+</body>
+</html>
