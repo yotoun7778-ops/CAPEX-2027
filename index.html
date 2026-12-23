@@ -391,9 +391,10 @@ const F = {q:'', cat:'', dept:'', status:'', appr:''};
 /* ---------- storage: data.json in a GitHub repository ---------- */
 const LS = 'capex.gh.draft', CK = 'capex.gh.cfg';
 /* Google Sheet: when set, the page reads the "Details" tab and edits are made in the sheet */
-const GS = {id:'1woC5hhqNibqUCpjDhy53MNx8Qd9t89FkMleWITtZELg', gid:749563135, sheet:'Details', api:'https://script.google.com/macros/s/AKfycbwp5gpMSSGeoA9SUUBSLVYLF2nQrHYyvWiy7z5p9TktETyJDMivWysTGtjjXKpoDj22WQ/exec'};
+const GS = {id:'1bnendKqUGoogm2fvJX5DPDolXSfBG5ysT--DlphgWqQ', gid:18557730, sheet:'Details', api:'https://script.google.com/macros/s/AKfycbyjQCT7xbkIIqOCMWQSDwISHCiZNMkPoKI5wVYBYqg2adGLi-pYp7j4SrWltIWfX0nZTQ/exec'};
 let gsApi = GS.api, gsKey = '', gsView = '', gsCanEdit = false, gsLocked = false;
-try { gsApi = localStorage.getItem('capex.gs.api') || GS.api; gsKey = localStorage.getItem('capex.gs.key') || ''; gsView = localStorage.getItem('capex.gs.view') || ''; } catch(e){}
+try { if (/[?&]reset(=|&|$)/.test(location.search)){ Object.keys(localStorage).filter(k => k.startsWith('capex.')).forEach(k => localStorage.removeItem(k)); history.replaceState(null, '', location.pathname + location.hash); } } catch(e){}
+try { gsApi = localStorage.getItem('capex.gs2.api') || GS.api; gsKey = localStorage.getItem('capex.gs2.key') || ''; gsView = localStorage.getItem('capex.gs2.view') || ''; } catch(e){}
 const gsOn = () => !!(GS.id || gsApi);
 const apiOn = () => !!gsApi;
 let pending = 0, chain = Promise.resolve();
@@ -412,7 +413,7 @@ function apiWrite(body, apply){
   return chain = chain.then(async () => {
     try { const fresh = await apiCall(body); if (pending === 1){ items = fresh; render(); } }
     catch(e){
-      if (/edit key/i.test(e.message)){ gsKey = ''; gsCanEdit = false; try { localStorage.removeItem('capex.gs.key'); } catch(x){} openSheetCfg('The edit key was not accepted. Your change was not saved.'); }
+      if (/edit key/i.test(e.message)){ gsKey = ''; gsCanEdit = false; try { localStorage.removeItem('capex.gs2.key'); } catch(x){} openSheetCfg('The edit key was not accepted. Your change was not saved.'); }
       else toast('Not saved to Google Sheet: ' + e.message);
       pending = 1; await refreshSheet(true);
     }
@@ -903,6 +904,13 @@ function gsStatus(msg){
 }
 async function startSheet(){
   document.body.classList.add('gs');
+  if (!apiOn()){
+    items = []; render();
+    $('#subline').textContent = 'Not connected to the Google Sheet yet.';
+    $('#mode').innerHTML = 'Not connected · <button type="button" class="lnk" id="gsKeyBtn">add the Apps Script web app URL</button>';
+    $('#gsKeyBtn').onclick = () => openSheetCfg(); $('#ghBtn').textContent = 'Sheet';
+    return;
+  }
   if (!apiOn()){ $('#addBtn').textContent = '✎ Edit in Google Sheet'; $('#impBtn').hidden = true; }
   $('#ghBtn').textContent = apiOn() ? 'Sheet ✓' : 'Sheet'; $('#ghBtn').title = 'Google Sheet link and edit key'; 
   $('#mode').textContent = 'Loading data from Google Sheet…';
@@ -922,9 +930,14 @@ $('#gsFrm').addEventListener('submit', async e => {
   const old = [gsApi, gsKey, gsView]; gsApi = api || GS.api; gsKey = key; gsView = view;
   try {
     if (apiOn()){ items = await apiCall(); if (key && !gsCanEdit) throw new Error('the edit key was not accepted'); }
-    try { api ? localStorage.setItem('capex.gs.api', api) : localStorage.removeItem('capex.gs.api'); key ? localStorage.setItem('capex.gs.key', key) : localStorage.removeItem('capex.gs.key'); view ? localStorage.setItem('capex.gs.view', view) : localStorage.removeItem('capex.gs.view'); } catch(x){}
+    try { api ? localStorage.setItem('capex.gs2.api', api) : localStorage.removeItem('capex.gs2.api'); key ? localStorage.setItem('capex.gs2.key', key) : localStorage.removeItem('capex.gs2.key'); view ? localStorage.setItem('capex.gs2.view', view) : localStorage.removeItem('capex.gs2.view'); } catch(x){}
     $('#dGs').close(); location.reload();
-  } catch(x){ [gsApi, gsKey, gsView] = old; $('#gsErr').textContent = 'Could not connect: ' + (x.message || x); $('#gsErr').hidden = false; }
+  } catch(x){
+    const testUrl = (api || GS.api) + '?key=' + encodeURIComponent(key || view);
+    [gsApi, gsKey, gsView] = old;
+    $('#gsErr').innerHTML = esc('Could not connect: ' + (x.message || x)) + (/could not open/.test(x.message || '') ? ` <br><a href="${esc(testUrl)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open the script directly to see Google's message</a>` : '');
+    $('#gsErr').hidden = false;
+  }
 });
 /* GitHub dialog */
 const gf = $('#ghFrm');
